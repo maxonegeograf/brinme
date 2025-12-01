@@ -1,0 +1,146 @@
+<resources>
+    <!-- Texts -->
+    <string name="welcome_to">Ласкаво просимо до </string>
+    <string name="hh">Hitchhiking</string>
+    <string name="hello">Привіт</string>
+    <string name="register_account">Зареєструвати акаунт</string>
+    <string name="update_profile">Оновити профіль</string>
+    <string name="statistics">Статистика</string>
+    <string name="score">Бали</string>
+    <string name="rides">Поїздки</string>
+    <string name="profile">Профіль</string>
+    <string name="forgot_password">Забули пароль?</string>
+    <string name="no_account">Немає акаунта?</string>
+    <string name="have_account">Вже маєте акаунт?</string>
+    <string name="where_going">Куди ви зараз прямуєте?</string>
+    <string name="loading">Завантаження…</string>
+    <string name="reset_password">Скидання пароля</string>
+    <string name="reset_password_info">Посилання для скидання пароля буде надіслано на вашу електронну пошту ✉️</string>
+    <string name="single_price">Ціна за 1 місце</string>
+    <string name="hike">Поїздка</string>
+    <string name="hikes">Поїздки</string>
+    <string name="passengers">Пасажири</string>
+    <string name="packages">Посилки</string>
+    <string name="post_ride">Опублікувати поїздку</string>
+    <string name="search">Пошук</string>
+    <string name="post">Опублікувати</string>
+    <string name="upcoming_rides">Майбутні поїздки</string>
+    <string name="past_rides">Минулі поїздки</string>
+    <string name="no_upcoming_rides">Немає майбутніх поїздок</string>
+    <string name="no_past_rides">Немає минулих поїздок</string>
+    <string name="my_requests">Мої запити</string>
+    <string name="no_requests">У вас немає запитів</string>
+    <string name="no_notifications">Немає сповіщень</string>
+    <string name="you_are_driver">Ви водій!</string>
+    <string name="requests">Запити</string>
+    <string name="your_request">Ваші запити</string>
+    <string name="accepted">Прийнято</string>
+    <string name="rejected">Відхилено</string>
+    <string name="pending">В очікуванні</string>
+    <string name="hour_short">год</string>
+    <string name="minute_short">хв</string>
+    <string name="driver">Водій</string>
+    <string name="ride_details">Деталі поїздки</string>
+    <string name="app_settings">Налаштування застосунку</string>
+    <string name="rate">Оцінити</string>
+    <string name="rating">Рейтинг</string>
+    <string name="invite_new">Запросити нового користувача</string>
+    <string name="init_new_user">Підвезли, їхали разом чи відправили посилку з незареєстрованим користувачем? Запросіть його і збережіть прогрес</string>
+    <string name="share_download_link">Або поділіться посиланням для завантаження</string>
+    <string name="version">версія</string>
+    <string name="received_invite">Запрошення 🎉</string>
+    <string name="someone_invited_you">Вас запросили раніше — ви можете використати це запрошення, щоб зберегти прогрес</string>
+    <string name="for_a_given">За надане</string>
+    <string name="for_being">За участь</string>
+    <string name="for_sending">За відправку</string>
+    <string name="agree_text">Реєструючись, ви погоджуєтеся з </string>
+    <string name="terms_and_conditions">Правилами та умовами</string>
+    <string name="and_text"> та </string>
+    <string name="privacy_policy">Політикою конфіденційності</string>
+    <string name="share_via">Поділитися через</string>
+    <string name="profile_picture">Фото профілю</string>
+    <string name="verified">Підтверджено</string>
+    <string name="pass">Перепустка</string>
+    <string name="parcel">Посилка</string>
+    <string name="theme">Тема</string>
+    <string name="dark">Темна</string>
+    <string name="light">Світла</string>
+    <string name="auto">Авто</string>
+    <string name="language">Мова</string>
+    <string name="notification">Сповіщення</string>
+    <string name="notifications">Сповіщення</string>
+    <string name="on">УВІМК</string>
+    <string name="off">ВИМК</string>
+
+    <!-- Labels -->
+    <string name="phone_number_label">Номер телефону</string>
+    <string name="country_label">Країна</string>
+    <string name="birthday_label">Дата народження</string>
+    <string name="about_label">Про себе</string>
+    <string name="social_media_label">Соціальні мережі</string>
+    <string name="email_label">Електронна пошта</string>
+    <string name="password_label">Пароль</string>
+    <string name="first_name_label">Ім’я</string>
+    <string name="last_name_label">Прізвище</string>
+    <string name="confirm_password_label">Підтвердження пароля</string>
+    <string name="comment_label">Коментар</string>
+
+    <!-- Placeholders -->
+    <string name="first_name_placeholder">Введіть ваше ім’я</string>
+    <string name="last_name_placeholder">Введіть ваше прізвище</string>
+    <string name="email_placeholder">Введіть вашу електронну пошту</string>
+    <string name="password_placeholder">Введіть ваш пароль</string>
+    <string name="confirm_password_placeholder">Підтвердьте ваш пароль</string>
+    <string name="social_media_placeholder">Посилання на вашу соцмережу</string>
+    <string name="origin_placeholder">Звідки</string>
+    <string name="stop_placeholder">Зупинка</string>
+    <string name="destination_placeholder">Куди</string>
+    <string name="trip_date_placeholder">Дата</string>
+    <string name="example_date_placeholder">дд/мм/рррр</string>
+    <string name="example_phone_placeholder">+380123456789</string>
+    <string name="example_about_placeholder">Кілька слів про себе</string>
+    <string name="example_country_placeholder">Ваша країна</string>
+    <string name="may_leave_comment_placeholder">Ви можете залишити коментар…</string>
+    <string name="new_user_email_placeholder">Email нового користувача</string>
+
+    <!-- Buttons -->
+    <string name="register_button">Зареєструватися</string>
+    <string name="login_button">Увійти</string>
+    <string name="reset_password_button">Скинути</string>
+    <string name="search_button">Пошук</string>
+    <string name="post_button">Опублікувати</string>
+    <string name="ok_button">OK</string>
+    <string name="cancel_button">Скасувати</string>
+    <string name="change_details_button">Змінити дані</string>
+    <string name="verify_profile_button">Верифікація</string>
+    <string name="settings_button">Налаштування</string>
+    <string name="logout_button">Вийти</string>
+    <string name="add_stop_button">+ Додати зупинку</string>
+    <string name="save_profile_button">Зберегти профіль</string>
+    <string name="change_photo_button">Змінити фото</string>
+    <string name="accept_request_button">Прийняти</string>
+    <string name="reject_request_button">Відхилити</string>
+    <string name="chat_button">Чат</string>
+    <string name="my_requests_button">Мої запити</string>
+    <string name="cancel_ride_button">Скасувати поїздку</string>
+    <string name="cancel_request_button">Скасувати запит</string>
+    <string name="save_button">Зберегти</string>
+    <string name="invite_button">Запросити користувача</string>
+    <string name="contact_support_button">Зв’язатися з підтримкою</string>
+
+    <!-- Lists -->
+    <string-array name="months_short_names">
+        <item>Січ</item>
+        <item>Лют</item>
+        <item>Бер</item>
+        <item>Кві</item>
+        <item>Тра</item>
+        <item>Чер</item>
+        <item>Лип</item>
+        <item>Сер</item>
+        <item>Вер</item>
+        <item>Жов</item>
+        <item>Лис</item>
+        <item>Гру</item>
+    </string-array>
+</resources>

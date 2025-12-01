@@ -1,0 +1,146 @@
+<resources>
+    <!-- Texts -->
+    <string name="welcome_to">Добро пожаловать в </string>
+    <string name="hh">Hitchhiking</string>
+    <string name="hello">Привет</string>
+    <string name="register_account">Регистрация аккаунта</string>
+    <string name="update_profile">Обновить профиль</string>
+    <string name="statistics">Статистика</string>
+    <string name="score">Очки</string>
+    <string name="rides">Поездки</string>
+    <string name="profile">Профиль</string>
+    <string name="forgot_password">Забыли пароль?</string>
+    <string name="no_account">Нет аккаунта?</string>
+    <string name="have_account">Уже есть аккаунт?</string>
+    <string name="where_going">Куда вы едете?</string>
+    <string name="loading">Загрузка…</string>
+    <string name="reset_password">Сброс пароля</string>
+    <string name="reset_password_info">Ссылка для сброса пароля будет отправлена на ваш email ✉️</string>
+    <string name="single_price">Цена за 1 место</string>
+    <string name="hike">Поездка</string>
+    <string name="hikes">Поездки</string>
+    <string name="passengers">Пассажиры</string>
+    <string name="packages">Посылки</string>
+    <string name="post_ride">Опубликовать поездку</string>
+    <string name="search">Поиск</string>
+    <string name="post">Опубликовать</string>
+    <string name="upcoming_rides">Предстоящие поездки</string>
+    <string name="past_rides">Прошлые поездки</string>
+    <string name="no_upcoming_rides">Нет предстоящих поездок</string>
+    <string name="no_past_rides">Нет прошлых поездок</string>
+    <string name="my_requests">Мои запросы</string>
+    <string name="no_requests">У вас нет запросов</string>
+    <string name="no_notifications">У вас нет уведомлений</string>
+    <string name="you_are_driver">Вы водитель!</string>
+    <string name="requests">Запросы</string>
+    <string name="your_request">Ваши запросы</string>
+    <string name="accepted">Принят</string>
+    <string name="rejected">Отклонён</string>
+    <string name="pending">В ожидании</string>
+    <string name="hour_short">ч</string>
+    <string name="minute_short">мин</string>
+    <string name="driver">Водитель</string>
+    <string name="ride_details">Детали поездки</string>
+    <string name="app_settings">Настройки приложения</string>
+    <string name="rate">Оценить</string>
+    <string name="rating">Рейтинг</string>
+    <string name="invite_new">Пригласить нового участника</string>
+    <string name="init_new_user">Подвезли, поехали вместе или отправили посылку с незарегистрированным человеком? Пригласите его и сохраните прогресс</string>
+    <string name="share_download_link">Или поделитесь ссылкой для скачивания</string>
+    <string name="version">версия</string>
+    <string name="received_invite">Приглашение 🎉</string>
+    <string name="someone_invited_you">Вас пригласили ранее, вы можете использовать это приглашение, чтобы сохранить прогресс</string>
+    <string name="for_a_given">За предоставленное</string>
+    <string name="for_being">За участие</string>
+    <string name="for_sending">За отправку</string>
+    <string name="agree_text">Регистрируясь, вы соглашаетесь с </string>
+    <string name="terms_and_conditions">Условиями использования</string>
+    <string name="and_text"> и </string>
+    <string name="privacy_policy">Политикой конфиденциальности</string>
+    <string name="share_via">Поделиться через</string>
+    <string name="profile_picture">Фото профиля</string>
+    <string name="verified">Подтверждён</string>
+    <string name="pass">Пропуск</string>
+    <string name="parcel">Посылка</string>
+    <string name="theme">Тема</string>
+    <string name="dark">Тёмная</string>
+    <string name="light">Светлая</string>
+    <string name="auto">Авто</string>
+    <string name="language">Язык</string>
+    <string name="notification">Уведомление</string>
+    <string name="notifications">Уведомления</string>
+    <string name="on">ВКЛ</string>
+    <string name="off">ВЫКЛ</string>
+
+    <!-- Labels -->
+    <string name="phone_number_label">Номер телефона</string>
+    <string name="country_label">Страна</string>
+    <string name="birthday_label">Дата рождения</string>
+    <string name="about_label">О себе</string>
+    <string name="social_media_label">Соцсети</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Пароль</string>
+    <string name="first_name_label">Имя</string>
+    <string name="last_name_label">Фамилия</string>
+    <string name="confirm_password_label">Подтверждение пароля</string>
+    <string name="comment_label">Комментарий</string>
+
+    <!-- Placeholders -->
+    <string name="first_name_placeholder">Введите ваше имя</string>
+    <string name="last_name_placeholder">Введите вашу фамилию</string>
+    <string name="email_placeholder">Введите ваш email</string>
+    <string name="password_placeholder">Введите ваш пароль</string>
+    <string name="confirm_password_placeholder">Подтвердите ваш пароль</string>
+    <string name="social_media_placeholder">Ссылка на вашу соцсеть</string>
+    <string name="origin_placeholder">Откуда</string>
+    <string name="stop_placeholder">Остановка</string>
+    <string name="destination_placeholder">Куда</string>
+    <string name="trip_date_placeholder">Дата</string>
+    <string name="example_date_placeholder">дд/мм/гггг</string>
+    <string name="example_phone_placeholder">+123456789</string>
+    <string name="example_about_placeholder">Несколько слов о себе</string>
+    <string name="example_country_placeholder">Ваша страна</string>
+    <string name="may_leave_comment_placeholder">Вы можете оставить комментарий…</string>
+    <string name="new_user_email_placeholder">Email нового пользователя</string>
+
+    <!-- Buttons -->
+    <string name="register_button">Регистрация</string>
+    <string name="login_button">Вход</string>
+    <string name="reset_password_button">Сброс</string>
+    <string name="search_button">Поиск</string>
+    <string name="post_button">Опубликовать</string>
+    <string name="ok_button">OK</string>
+    <string name="cancel_button">Отмена</string>
+    <string name="change_details_button">Изменить данные</string>
+    <string name="verify_profile_button">Верификация</string>
+    <string name="settings_button">Настройки</string>
+    <string name="logout_button">Выйти</string>
+    <string name="add_stop_button">+ Добавить остановку</string>
+    <string name="save_profile_button">Сохранить профиль</string>
+    <string name="change_photo_button">Сменить фото</string>
+    <string name="accept_request_button">Принять</string>
+    <string name="reject_request_button">Отклонить</string>
+    <string name="chat_button">Чат</string>
+    <string name="my_requests_button">Мои запросы</string>
+    <string name="cancel_ride_button">Отменить поездку</string>
+    <string name="cancel_request_button">Отменить запрос</string>
+    <string name="save_button">Сохранить</string>
+    <string name="invite_button">Пригласить пользователя</string>
+    <string name="contact_support_button">Связаться с поддержкой</string>
+
+    <!-- Lists -->
+    <string-array name="months_short_names">
+        <item>Янв</item>
+        <item>Фев</item>
+        <item>Мар</item>
+        <item>Апр</item>
+        <item>Май</item>
+        <item>Июн</item>
+        <item>Июл</item>
+        <item>Авг</item>
+        <item>Сен</item>
+        <item>Окт</item>
+        <item>Ноя</item>
+        <item>Дек</item>
+    </string-array>
+</resources>

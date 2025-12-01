@@ -1,0 +1,146 @@
+<resources>
+    <!-- Texts -->
+    <string name="welcome_to">Witamy w </string>
+    <string name="hh">Hitchhiking</string>
+    <string name="hello">Cześć</string>
+    <string name="register_account">Zarejestruj konto</string>
+    <string name="update_profile">Zaktualizuj profil</string>
+    <string name="statistics">Statystyki</string>
+    <string name="score">Wynik</string>
+    <string name="rides">Przejazdy</string>
+    <string name="profile">Profil</string>
+    <string name="forgot_password">Zapomniałeś hasła?</string>
+    <string name="no_account">Nie masz konta?</string>
+    <string name="have_account">Masz już konto?</string>
+    <string name="where_going">Dokąd teraz jedziesz?</string>
+    <string name="loading">Ładowanie…</string>
+    <string name="reset_password">Resetuj hasło</string>
+    <string name="reset_password_info">Otrzymasz link resetujący na swój email ✉️</string>
+    <string name="single_price">Cena za 1 miejsce</string>
+    <string name="hike">Przejazd</string>
+    <string name="hikes">Przejazdy</string>
+    <string name="passengers">Pasażerowie</string>
+    <string name="packages">Paczki</string>
+    <string name="post_ride">Dodaj przejazd</string>
+    <string name="search">Szukaj</string>
+    <string name="post">Opublikuj</string>
+    <string name="upcoming_rides">Nadchodzące przejazdy</string>
+    <string name="past_rides">Poprzednie przejazdy</string>
+    <string name="no_upcoming_rides">Brak nadchodzących przejazdów</string>
+    <string name="no_past_rides">Brak poprzednich przejazdów</string>
+    <string name="my_requests">Moje prośby</string>
+    <string name="no_requests">Nie masz żadnych próśb</string>
+    <string name="no_notifications">Brak powiadomień</string>
+    <string name="you_are_driver">Jesteś kierowcą!</string>
+    <string name="requests">Prośby</string>
+    <string name="your_request">Twoje prośby</string>
+    <string name="accepted">Zaakceptowano</string>
+    <string name="rejected">Odrzucono</string>
+    <string name="pending">Oczekujące</string>
+    <string name="hour_short">g</string>
+    <string name="minute_short">min</string>
+    <string name="driver">Kierowca</string>
+    <string name="ride_details">Szczegóły przejazdu</string>
+    <string name="app_settings">Ustawienia aplikacji</string>
+    <string name="rate">Oceń</string>
+    <string name="rating">Ocena</string>
+    <string name="invite_new">Zaproś nowego użytkownika</string>
+    <string name="init_new_user">Podwiozłeś, jechałeś razem lub wysłałeś paczkę z kimś spoza aplikacji? Zaproś go i zapisz jego postępy</string>
+    <string name="share_download_link">Lub udostępnij link do pobrania</string>
+    <string name="version">wersja</string>
+    <string name="received_invite">Zaproszenie 🎉</string>
+    <string name="someone_invited_you">Ktoś zaprosił Cię wcześniej – możesz użyć tego zaproszenia, aby zapisać swoje postępy</string>
+    <string name="for_a_given">Za udostępnienie</string>
+    <string name="for_being">Za bycie</string>
+    <string name="for_sending">Za wysyłkę</string>
+    <string name="agree_text">Rejestrując się, akceptujesz </string>
+    <string name="terms_and_conditions">Regulamin</string>
+    <string name="and_text"> i </string>
+    <string name="privacy_policy">Politykę prywatności</string>
+    <string name="share_via">Udostępnij przez</string>
+    <string name="profile_picture">Zdjęcie profilowe</string>
+    <string name="verified">Zweryfikowany</string>
+    <string name="pass">Przepustka</string>
+    <string name="parcel">Paczka</string>
+    <string name="theme">Motyw</string>
+    <string name="dark">Ciemny</string>
+    <string name="light">Jasny</string>
+    <string name="auto">Automatyczny</string>
+    <string name="language">Język</string>
+    <string name="notification">Powiadomienie</string>
+    <string name="notifications">Powiadomienia</string>
+    <string name="on">WŁ</string>
+    <string name="off">WYŁ</string>
+
+    <!-- Labels -->
+    <string name="phone_number_label">Numer telefonu</string>
+    <string name="country_label">Kraj</string>
+    <string name="birthday_label">Data urodzenia</string>
+    <string name="about_label">O sobie</string>
+    <string name="social_media_label">Media społecznościowe</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Hasło</string>
+    <string name="first_name_label">Imię</string>
+    <string name="last_name_label">Nazwisko</string>
+    <string name="confirm_password_label">Potwierdź hasło</string>
+    <string name="comment_label">Komentarz</string>
+
+    <!-- Placeholders -->
+    <string name="first_name_placeholder">Wpisz swoje imię</string>
+    <string name="last_name_placeholder">Wpisz swoje nazwisko</string>
+    <string name="email_placeholder">Wpisz swój email</string>
+    <string name="password_placeholder">Wpisz swoje hasło</string>
+    <string name="confirm_password_placeholder">Potwierdź swoje hasło</string>
+    <string name="social_media_placeholder">Link do Twojego profilu</string>
+    <string name="origin_placeholder">Początek</string>
+    <string name="stop_placeholder">Przystanek</string>
+    <string name="destination_placeholder">Cel podróży</string>
+    <string name="trip_date_placeholder">Data</string>
+    <string name="example_date_placeholder">dd/mm/rrrr</string>
+    <string name="example_phone_placeholder">+48123456789</string>
+    <string name="example_about_placeholder">Kilka słów o sobie</string>
+    <string name="example_country_placeholder">Twój kraj</string>
+    <string name="may_leave_comment_placeholder">Możesz zostawić komentarz…</string>
+    <string name="new_user_email_placeholder">Email nowego użytkownika</string>
+
+    <!-- Buttons -->
+    <string name="register_button">Zarejestruj się</string>
+    <string name="login_button">Zaloguj się</string>
+    <string name="reset_password_button">Resetuj</string>
+    <string name="search_button">Szukaj</string>
+    <string name="post_button">Opublikuj</string>
+    <string name="ok_button">OK</string>
+    <string name="cancel_button">Anuluj</string>
+    <string name="change_details_button">Zmień dane</string>
+    <string name="verify_profile_button">Weryfikacja</string>
+    <string name="settings_button">Ustawienia</string>
+    <string name="logout_button">Wyloguj się</string>
+    <string name="add_stop_button">+ Dodaj przystanek</string>
+    <string name="save_profile_button">Zapisz profil</string>
+    <string name="change_photo_button">Zmień zdjęcie</string>
+    <string name="accept_request_button">Akceptuj</string>
+    <string name="reject_request_button">Odrzuć</string>
+    <string name="chat_button">Czat</string>
+    <string name="my_requests_button">Moje prośby</string>
+    <string name="cancel_ride_button">Anuluj przejazd</string>
+    <string name="cancel_request_button">Anuluj prośbę</string>
+    <string name="save_button">Zapisz</string>
+    <string name="invite_button">Zaproś użytkownika</string>
+    <string name="contact_support_button">Skontaktuj się z pomocą</string>
+
+    <!-- Lists -->
+    <string-array name="months_short_names">
+        <item>Sty</item>
+        <item>Lut</item>
+        <item>Mar</item>
+        <item>Kwi</item>
+        <item>Maj</item>
+        <item>Cze</item>
+        <item>Lip</item>
+        <item>Sie</item>
+        <item>Wrz</item>
+        <item>Paź</item>
+        <item>Lis</item>
+        <item>Gru</item>
+    </string-array>
+</resources>

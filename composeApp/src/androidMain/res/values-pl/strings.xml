@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="general_notification_channel_name">Ogólne</string>
+    <string name="toast_notifications_disabled">Aby otrzymywać powiadomienia, zezwól na nie w ustawieniach</string>
+</resources>

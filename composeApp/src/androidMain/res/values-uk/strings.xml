@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="general_notification_channel_name">Загальне</string>
+    <string name="toast_notifications_disabled">Щоб отримувати сповіщення, дозвольте їх у налаштуваннях</string>
+</resources>

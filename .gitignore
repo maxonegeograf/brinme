@@ -1,0 +1,63 @@
+.gradle
+.kotlin
+build/
+xcuserdata
+!src/**/build/
+captures
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Generated files
+bin/
+gen/
+out/
+
+# Android Studio generated files and folders
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.dex
+*.class
+*.dm
+output.json
+output-metadata.json
+
+# IntelliJ
+*.iws
+*.iml
+*.ipr
+.idea/*
+!.idea/.name
+!.idea/icon.*[.png, .svg]
+!.idea/dictionaries
+!.idea/runConfigurations
+!.idea/externalDependencies.xml
+!.idea/codeInsightSettings.xml
+
+# Eclipse project files
+.classpath
+.project
+
+# Log/OS Files
+*.log
+
+# Mac OS
+.DS_Store
+
+# Android Profiling
+*.hprof
+
+# Local configuration file (SDK path, etc.)
+local.properties
+
+# Keystore files
+*.jks
+*.keystore
+
+# Google Services (e.g. APIs or Firebase)
+google-services.json
