@@ -64,7 +64,7 @@ class AuthViewModel(
         confirmPassword: String,
         termsAccepted: Boolean,
         scores: List<Int> = emptyList(),
-        statistics: List<Int> = listOf(0, 0, 0)
+        statistics: List<Int> = listOf(0, 0)
     ) {
         if (!validateRegistration(firstName, lastName, email, password, confirmPassword, termsAccepted)) return
 

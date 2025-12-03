@@ -196,7 +196,9 @@ fun ProfileScreen(
 
             ProfileStatistics(user.statistics)
 
-            ProfileScoreReviews(user.scores, user.reviews)
+            ProfileScoreReviews(user.scores, user.reviews) {
+                navController.navigate(Routes.REVIEWS.replace("{userId}", user.userId))
+            }
 
             Spacer(modifier = Modifier.height(32.dp))
 

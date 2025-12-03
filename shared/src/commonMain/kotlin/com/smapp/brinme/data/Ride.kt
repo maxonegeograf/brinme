@@ -13,11 +13,8 @@ data class Ride(
 )
 
 data class RideSegment(
-    val passengers: List<String> = emptyList(),
     val packages: List<String> = emptyList(),
-    val maxPassengers: Int = 0,
     val maxPackages: Int = 0,
-    val passengerPrice: Int = 0,
     val packagePrice: Int = 0,
     val currency: String = "",
 )

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -31,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.smapp.brinme.Routes
 import com.smapp.brinme.components.PackageIcon
-import com.smapp.brinme.components.PassengerIcon
 import com.smapp.brinme.components.XText
 import com.smapp.brinme.data.Ride
 import com.smapp.brinme.data.RideSegment
@@ -137,8 +135,8 @@ fun SearchResultCard(
 
 @Composable
 fun PriceSpaceRow(segments: List<RideSegment>) {
-    val (freeSeats, freePackages) = calculateSpaces(segments)
-    val (passengerPrice, packagePrice) = calculatePrices(segments)
+    val freePackages = calculateSpaces(segments)
+    val packagePrice = calculatePrices(segments)
 
     Row(
         modifier = Modifier
@@ -147,10 +145,6 @@ fun PriceSpaceRow(segments: List<RideSegment>) {
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            if (freeSeats > 0) PriceSpaceText(freeSeats, passengerPrice) { PassengerIcon() }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
             if (freePackages > 0) PriceSpaceText(freePackages, packagePrice) { PackageIcon() }
         }
     }

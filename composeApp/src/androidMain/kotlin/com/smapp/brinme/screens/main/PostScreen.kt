@@ -154,19 +154,7 @@ fun PostScreen(
 
             for (index in stops.indices) {
                 SpacePriceField(
-                    text = stringResource(Res.string.passengers),
-                    amount = segments[index].passengers,
-                    onAmountChange = { segments[index] = segments[index].copy(passengers = it) },
-                    price = segments[index].passengerPrice,
-                    onPriceChange = { segments[index] = segments[index].copy(passengerPrice = it) },
-                    currency = segments[index].currency,
-                    onCurrencyChange = { segments[index] = segments[index].copy(currency = it) }
-                )
-
-                Spacer(modifier = Modifier.height(2.dp))
-
-                SpacePriceField(
-                    text = stringResource(Res.string.packages),
+                    text = stringResource(Res.string.parcels),
                     amount = segments[index].packages,
                     onAmountChange = { segments[index] = segments[index].copy(packages = it) },
                     price = segments[index].packagePrice,

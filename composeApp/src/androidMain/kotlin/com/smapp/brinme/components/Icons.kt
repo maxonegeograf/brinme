@@ -40,26 +40,6 @@ import com.smapp.brinme.utils.PrimaryBlue
 import com.smapp.brinme.utils.RedDeclined
 
 @Composable
-fun PassengerIcon() {
-    Icon(
-        imageVector = Icons.Outlined.Hail,
-        contentDescription = null,
-        tint = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.scale(0.9f)
-    )
-}
-
-@Composable
-fun UnselectedPassengerIcon() {
-    Icon(
-        imageVector = Icons.Outlined.Hail,
-        contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.scale(0.9f)
-    )
-}
-
-@Composable
 fun PackageIcon() {
     Icon(
         painter = painterResource(id = R.drawable.parcel),

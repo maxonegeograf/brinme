@@ -19,7 +19,6 @@ object DatabaseNaming {
     const val USER_PROFILE = "profile"
 
     const val RIDE_SEGMENTS = "rideSegments"
-    const val SEGMENT_PASSENGERS = "passengers"
     const val SEGMENT_PACKAGES = "packages"
     const val RIDE_REQUESTS = "requests"
     const val RIDE_STATUS = "status"

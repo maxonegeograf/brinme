@@ -33,7 +33,6 @@ import com.smapp.brinme.components.DateSelection
 import com.smapp.brinme.components.HelloText
 import com.smapp.brinme.components.LocationSearchField
 import com.smapp.brinme.components.MainBackgroundImage
-import com.smapp.brinme.components.PassPackageSelection
 import com.smapp.brinme.data.Location
 import com.smapp.brinme.viewmodel.LoadRidesViewModel
 import com.smapp.brinme.viewmodel.SearchLocationViewModel
@@ -125,7 +124,7 @@ fun SearchScreen(
                             onDateChange = { selectedDate = it }
                         )
 
-                        PassPackageSelection()
+                        //PassPackageSelection()
                     }
                 }
 

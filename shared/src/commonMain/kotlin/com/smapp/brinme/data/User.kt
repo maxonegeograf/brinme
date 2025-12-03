@@ -13,7 +13,7 @@ data class User(
     val reviews: List<String> = emptyList(),
     val rides: List<String> = emptyList(),
     val requests: List<String> = emptyList(),
-    val statistics: List<Int> = listOf(0, 0, 0),
+    val statistics: List<Int> = listOf(0, 0),
     val profile: Profile = Profile()
 )
 

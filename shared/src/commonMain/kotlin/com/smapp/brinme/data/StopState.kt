@@ -13,9 +13,7 @@ data class StopState @OptIn(ExperimentalTime::class) constructor(
 )
 
 data class SegmentState(
-    var passengers: Int = 0,
     var packages: Int = 0,
-    var passengerPrice: Int = 0,
     var packagePrice: Int = 0,
     var currency: String = "PLN",
 )

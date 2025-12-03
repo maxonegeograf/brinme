@@ -68,7 +68,7 @@ class InviteViewModel(
             return false
         }
 
-        if (selectedIndex !in 0..2) {
+        if (selectedIndex !in 0..1) {
             _inviteState.value = InviteState.Error(ToastMessage.INVALID_SELECTION)
             return false
         }

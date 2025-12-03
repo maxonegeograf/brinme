@@ -1,6 +1,7 @@
 package com.smapp.brinme.viewmodel
 
 import com.smapp.brinme.data.Profile
+import com.smapp.brinme.data.Review
 import com.smapp.brinme.data.User
 import com.smapp.brinme.model.UserModel
 import com.smapp.brinme.utils.ToastMessage
@@ -17,6 +18,54 @@ class UserViewModel(
 ) {
     private val _userState = MutableStateFlow<UserState>(UserState.Idle)
     val userState: StateFlow<UserState> = _userState.asStateFlow()
+
+    private val _reviewListState = MutableStateFlow(ReviewListState())
+    val reviewListState: StateFlow<ReviewListState> = _reviewListState.asStateFlow()
+
+    fun loadReviews(userId: String?) {
+        coroutineScope.launch {
+            _reviewListState.update { it.copy(isLoading = true, error = null) }
+            val targetUserId = userId ?: userModel.getUserId()
+            if (targetUserId.isEmpty()) {
+                _reviewListState.update { it.copy(isLoading = false, error = "User not found") }
+                return@launch
+            }
+
+            val userResult = if (userId == null) Result.success(userModel.getUser()) else userModel.getUserById(targetUserId)
+
+            userResult.fold(
+                onSuccess = { user ->
+                    if (user == null) {
+                        _reviewListState.update { it.copy(isLoading = false, error = "User not found") }
+                        return@fold
+                    }
+                    if (user.reviews.isEmpty()) {
+                        _reviewListState.update { it.copy(reviews = emptyList(), isLoading = false) }
+                        return@fold
+                    }
+
+                    val result = userModel.getReviewsByIds(user.reviews)
+                    result.fold(
+                        onSuccess = { reviews ->
+                            _reviewListState.update {
+                                it.copy(isLoading = false, reviews = reviews)
+                            }
+                        },
+                        onFailure = { exception ->
+                            _reviewListState.update {
+                                it.copy(isLoading = false, error = handleException(exception))
+                            }
+                        }
+                    )
+                },
+                onFailure = { exception ->
+                    _reviewListState.update {
+                        it.copy(isLoading = false, error = handleException(exception))
+                    }
+                }
+            )
+        }
+    }
 
     fun getUser(): User? {
         return userModel.getUser()
@@ -157,6 +206,10 @@ class UserViewModel(
     fun resetState() {
         _userState.value = UserState.Idle
     }
+
+    fun clearReviewError() {
+        _reviewListState.update { it.copy(error = null) }
+    }
 }
 
 sealed class UserState {
@@ -166,3 +219,9 @@ sealed class UserState {
     data class Sent(val message: String) : UserState()
     data class Error(val message: String) : UserState()
 }
+
+data class ReviewListState(
+    val reviews: List<Review> = emptyList(),
+    val isLoading: Boolean = false,
+    val error: String? = null
+)

@@ -23,7 +23,7 @@ import com.google.android.gms.common.util.CollectionUtils.listOf
 import brinme.composeapp.generated.resources.Res
 import brinme.composeapp.generated.resources.post
 import brinme.composeapp.generated.resources.profile
-import brinme.composeapp.generated.resources.rides
+import brinme.composeapp.generated.resources.deliveries
 import brinme.composeapp.generated.resources.search
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -38,7 +38,7 @@ fun BottomNavBar(pagerState: PagerState) {
     val tabs = listOf(
         TabItem(stringResource(Res.string.search), Icons.Default.Search),
         TabItem(stringResource(Res.string.post), Icons.Default.Add),
-        TabItem(stringResource(Res.string.rides), Icons.Outlined.NorthEast),
+        TabItem(stringResource(Res.string.deliveries), Icons.Outlined.NorthEast),
         TabItem(stringResource(Res.string.profile), Icons.Outlined.Person)
     )
 

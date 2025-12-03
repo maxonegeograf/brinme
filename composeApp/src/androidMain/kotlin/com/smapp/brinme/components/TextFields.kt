@@ -262,8 +262,7 @@ fun SpacePriceField(
             modifier = Modifier.padding(horizontal = 8.dp)
         )
 
-        if (text == stringResource(Res.string.passengers)) PassengerIcon()
-        else PackageIcon()
+        PackageIcon()
 
         Text(
             text = "x",

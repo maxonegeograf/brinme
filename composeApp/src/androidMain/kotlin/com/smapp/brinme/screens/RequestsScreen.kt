@@ -31,7 +31,6 @@ import com.smapp.brinme.components.CancelRequestButton
 import com.smapp.brinme.components.ConfirmationDialog
 import com.smapp.brinme.components.NoItemsText
 import com.smapp.brinme.components.PackageIcon
-import com.smapp.brinme.components.PassengerIcon
 import com.smapp.brinme.components.XText
 import com.smapp.brinme.data.Request
 import com.smapp.brinme.data.RequestStatus
@@ -156,7 +155,6 @@ fun MyRequestCard(
 
 @Composable
 fun RequestInfoRow(request: Request) {
-    val passengers = request.passengers
     val packages = request.packages
 
     Row(
@@ -172,10 +170,6 @@ fun RequestInfoRow(request: Request) {
         )
 
         Spacer(modifier = Modifier.weight(1f))
-
-        RequestInfoPart(passengers.toString()) { PassengerIcon() }
-
-        Spacer(modifier = Modifier.width(16.dp))
 
         RequestInfoPart(packages.toString()) { PackageIcon() }
     }

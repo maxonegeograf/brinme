@@ -26,6 +26,7 @@ import com.smapp.brinme.screens.InviteScreen
 import com.smapp.brinme.screens.NotificationsScreen
 import com.smapp.brinme.screens.RateScreen
 import com.smapp.brinme.screens.RequestsScreen
+import com.smapp.brinme.screens.ReviewsScreen
 import com.smapp.brinme.screens.RideMapScreen
 import com.smapp.brinme.screens.RideRequestsScreen
 import com.smapp.brinme.screens.SearchResultsScreen
@@ -69,7 +70,7 @@ object Routes {
     const val NOTIFICATIONS = "notifications"
     const val CHAT = "chat"
     const val RATE = "rate"
-    const val USER_REVIEWS = "user_reviews"
+    const val REVIEWS = "reviews/{userId}"
 }
 
 @Composable
@@ -141,6 +142,14 @@ fun NavGraph(navController: NavHostController, context: Context) {
         composable(Routes.RIDE_MAP) { RideMapScreen(navController, rideViewModel, requestViewModel, chatViewModel) }
         composable(Routes.CHAT) { ChatScreen(chatViewModel) }
         composable(Routes.RATE) { RateScreen(navController, rideViewModel, requestViewModel, rateViewModel) }
+        composable(Routes.REVIEWS, listOf(navArgument("userId") {
+                type = NavType.StringType
+                nullable = true
+            })
+        ) { backStackEntry ->
+            val userId = backStackEntry.arguments?.getString("userId")
+            ReviewsScreen(navController, userViewModel, userId)
+        }
         composable(Routes.RIDE_REQUESTS, listOf(navArgument("type") { type = NavType.StringType })) {
             backStackEntry ->
             val dataType = backStackEntry.arguments?.getString("type") ?: "all"

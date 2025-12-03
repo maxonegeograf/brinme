@@ -84,10 +84,8 @@ actual class RideModel {
         id: String,
         from: Location,
         to: Location,
-        passengers: List<String>,
         packages: List<String>
     ): Result<Unit> {
-        Log.d("addToRideSegment", "addToRideSegment: $id, $from, $to, $passengers, $packages")
         return runCatching {
             val rideRef = rideCollection.document(id)
 
@@ -105,24 +103,13 @@ actual class RideModel {
 
                 for (i in startIndex until endIndex) {
                     val oldSegment = newSegments[i]
-
-                    val newPassengers = oldSegment.passengers + passengers
                     val newPackages = oldSegment.packages + packages
 
-                    if (newPassengers.size > oldSegment.maxPassengers ||
-                        newPackages.size > oldSegment.maxPackages
-                    ) {
-                        Log.d(
-                            "addToRideSegment",
-                            "addToRideSegment: $oldSegment.maxPassengers, $oldSegment.maxPackages, $newPassengers"
-                        )
+                    if (newPackages.size > oldSegment.maxPackages) {
                         throw Exception("Segment is over capacity")
                     }
 
-                    newSegments[i] = oldSegment.copy(
-                        passengers = newPassengers,
-                        packages = newPackages
-                    )
+                    newSegments[i] = oldSegment.copy(packages = newPackages)
                 }
 
                 transaction.update(rideRef, DatabaseNaming.RIDE_SEGMENTS, newSegments)
@@ -135,7 +122,6 @@ actual class RideModel {
         rideId: String,
         from: Location,
         to: Location,
-        passengers: List<String>,
         packages: List<String>
     ): Result<Unit> {
         return runCatching {
@@ -155,14 +141,9 @@ actual class RideModel {
 
                 for (i in startIndex until endIndex) {
                     val oldSegment = newSegments[i]
-
-                    val newPassengers = oldSegment.passengers - passengers
                     val newPackages = oldSegment.packages - packages
 
-                    newSegments[i] = oldSegment.copy(
-                        passengers = newPassengers,
-                        packages = newPackages
-                    )
+                    newSegments[i] = oldSegment.copy(packages = newPackages)
                 }
 
                 val currentRequests = ride.requests ?: emptyList()

@@ -34,7 +34,6 @@ import com.smapp.brinme.utils.getCountryFromText
 import brinme.composeapp.generated.resources.Res
 import brinme.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
-import java.util.Collections.emptyList
 
 @Composable
 fun RedeemInvitationDialog(
@@ -115,7 +114,7 @@ fun RedeemInvitationDialog(
                         0 -> {
                             Text(
                                 text = stringResource(Res.string.for_a_given) + ": " + stringResource(
-                                    Res.string.hike),
+                                    Res.string.delivery),
                                 style = typography.titleMedium,
                                 color = color.onSurface,
                                 modifier = Modifier.padding(end = 8.dp)
@@ -125,18 +124,6 @@ fun RedeemInvitationDialog(
                         }
 
                         1 -> {
-                            Text(
-                                text = stringResource(Res.string.for_being) + ": " + stringResource(
-                                    Res.string.pass),
-                                style = typography.titleMedium,
-                                color = color.onSurface,
-                                modifier = Modifier.padding(end = 8.dp)
-                            )
-
-                            PassengerIcon()
-                        }
-
-                        2 -> {
                             Text(
                                 text = stringResource(Res.string.for_sending) + ": " + stringResource(
                                     Res.string.parcel),
@@ -176,6 +163,7 @@ fun RedeemInvitationDialog(
 fun ProfileDialog(
     user: User,
     onChatClick: () -> Unit = {},
+    onReviewsClick: () -> Unit = {},
     onDismissRequest: () -> Unit
 ) {
     val typography = MaterialTheme.typography
@@ -254,7 +242,7 @@ fun ProfileDialog(
 
                 Spacer(modifier = Modifier.height(4.dp))
 
-                ProfileScoreReviews(user.scores, emptyList())
+                ProfileScoreReviews(user.scores, user.reviews) { onReviewsClick() }
             }
         }
     }

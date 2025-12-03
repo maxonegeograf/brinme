@@ -96,22 +96,15 @@ fun ProfileStatistics(statistics: List<Int>) {
         StatisticsItem(
             icon = { CarIcon() },
             value = getItemFromStatistics(statistics, 0),
-            label = stringResource(Res.string.hikes),
-            Modifier.weight(1f)
-        )
-
-        StatisticsItem(
-            icon = { PeopleIcon() },
-            value = getItemFromStatistics(statistics, 1),
-            label = stringResource(Res.string.passengers),
-            Modifier.weight(1f)
+            label = stringResource(Res.string.deliveries),
+            modifier = Modifier.weight(1f).padding(start = 32.dp)
         )
 
         StatisticsItem(
             icon = { PackageIcon() },
-            value = getItemFromStatistics(statistics, 2),
-            label = stringResource(Res.string.packages),
-            Modifier.weight(1f)
+            value = getItemFromStatistics(statistics, 1),
+            label = stringResource(Res.string.parcels),
+            modifier = Modifier.weight(1f).padding(end = 32.dp)
         )
     }
 }
@@ -146,7 +139,7 @@ fun StatisticsItem(
 }
 
 @Composable
-fun ProfileScoreReviews(scores: List<Int>, reviews: List<String>) {
+fun ProfileScoreReviews(scores: List<Int>, reviews: List<String>, onReviewsClick: () -> Unit) {
     val annotatedText = buildAnnotatedString {
         withStyle(
             style = SpanStyle(MaterialTheme.colorScheme.onBackground, 20.sp)
@@ -183,7 +176,12 @@ fun ProfileScoreReviews(scores: List<Int>, reviews: List<String>) {
         )
     }
 
-    LinkListButton(reviews.size, stringResource(Res.string.reviews_button)) { }
+    LinkListButton(
+        amount = reviews.size,
+        text = stringResource(Res.string.reviews_button),
+        modifier = Modifier,
+        onClick = onReviewsClick
+    )
 }
 
 @Composable

@@ -5,16 +5,12 @@ import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
@@ -27,73 +23,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.smapp.brinme.R
-import brinme.composeapp.generated.resources.Res
 import brinme.composeapp.generated.resources.*
+import com.smapp.brinme.R
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun PassPackageSelection() {
-    var selectedOption by remember { mutableStateOf(DoubleOption.PASS) }
-
-    val color = MaterialTheme.colorScheme
-    val typography = MaterialTheme.typography
-
-    HorizontalDivider(thickness = 2.dp, color = color.onSurfaceVariant)
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .height(64.dp)
-                .clickable { selectedOption = DoubleOption.PASS }
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (selectedOption == DoubleOption.PASS) PassengerIcon()
-            else UnselectedPassengerIcon()
-
-            Text(
-                modifier = Modifier.padding(start = 8.dp),
-                text = stringResource(Res.string.pass),
-                color = if (selectedOption == DoubleOption.PASS) color.onSurface else color.onSurfaceVariant,
-                style = typography.titleMedium
-            )
-        }
-
-        Spacer(
-            modifier = Modifier
-                .height(64.dp)
-                .width(2.dp)
-                .background(color.onSurfaceVariant)
-        )
-
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .height(64.dp)
-                .clickable { selectedOption = DoubleOption.PARCEL }
-                .padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (selectedOption == DoubleOption.PARCEL) PackageIcon()
-            else UnselectedPackageIcon()
-
-            Text(
-                modifier = Modifier.padding(start = 8.dp),
-                text = stringResource(Res.string.parcel),
-                color = if (selectedOption == DoubleOption.PARCEL) color.onSurface else color.onSurfaceVariant,
-                style = typography.titleMedium
-            )
-        }
-    }
-}
-
-@Composable
-fun HikePassPackageSelection(onSelectionChanged: (Int) -> Unit) {
+fun DeliveryParcelSelection(onSelectionChanged: (Int) -> Unit) {
     var selectedOption by remember { mutableStateOf(TripleOption.NONE) }
 
     val color = MaterialTheme.colorScheme
@@ -108,43 +43,19 @@ fun HikePassPackageSelection(onSelectionChanged: (Int) -> Unit) {
                 .weight(1f)
                 .height(56.dp)
                 .clickable {
-                    selectedOption = TripleOption.HIKE
+                    selectedOption = TripleOption.DELIVERY
                     onSelectionChanged(0)
                 },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
-            if (selectedOption == TripleOption.HIKE) CarIcon()
+            if (selectedOption == TripleOption.DELIVERY) CarIcon()
             else UnselectedCarIcon()
 
             Text(
                 modifier = Modifier.padding(start = 4.dp),
-                text = stringResource(Res.string.hike),
-                color = if (selectedOption == TripleOption.HIKE) color.onSurface else color.onSurfaceVariant,
-                style = typography.titleSmall
-            )
-        }
-
-        VerticalDivider(modifier = Modifier.height(56.dp))
-
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .height(56.dp)
-                .clickable {
-                    selectedOption = TripleOption.PASS
-                    onSelectionChanged(1)
-                },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            if (selectedOption == TripleOption.PASS) PassengerIcon()
-            else UnselectedPassengerIcon()
-
-            Text(
-                modifier = Modifier.padding(start = 4.dp),
-                text = stringResource(Res.string.pass),
-                color = if (selectedOption == TripleOption.PASS) color.onSurface else color.onSurfaceVariant,
+                text = stringResource(Res.string.delivery),
+                color = if (selectedOption == TripleOption.DELIVERY) color.onSurface else color.onSurfaceVariant,
                 style = typography.titleSmall
             )
         }
@@ -157,7 +68,7 @@ fun HikePassPackageSelection(onSelectionChanged: (Int) -> Unit) {
                 .height(56.dp)
                 .clickable {
                     selectedOption = TripleOption.PARCEL
-                    onSelectionChanged(2)
+                    onSelectionChanged(1)
                 },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center
@@ -332,9 +243,9 @@ fun NotificationSelection(
 }
 
 enum class DoubleOption {
-    PASS, PARCEL
+    DELIVERY, PARCEL
 }
 
 enum class TripleOption {
-    NONE, HIKE, PASS, PARCEL
+    NONE, DELIVERY, PARCEL
 }

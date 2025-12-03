@@ -38,11 +38,11 @@ class RateViewModel(
                 if (driver.userId != userModel.getUser()!!.userId) {
                     users = listOf(driver)
                 } else {
-                    val passengerIds = ride.rideSegments
-                        .flatMap { it.passengers }
+                    val senderIds = ride.rideSegments
+                        .flatMap { it.packages }
                         .distinct()
-                    users = if (passengerIds.isEmpty()) emptyList()
-                    else userModel.getUsersByIds(passengerIds).getOrThrow()
+                    users = if (senderIds.isEmpty()) emptyList()
+                    else userModel.getUsersByIds(senderIds).getOrThrow()
                 }
                 _reviewState.update { it.copy(isLoading = false, usersToRate = users) }
             } catch (e: Exception) {

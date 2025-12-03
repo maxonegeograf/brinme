@@ -90,7 +90,7 @@ fun LoginScreenImage() {
 @Composable
 fun QRImage() {
     Image(
-        painter = painterResource(id = R.drawable.hh_qr),
+        painter = painterResource(id = R.drawable.brinme),
         contentDescription = null,
         modifier = Modifier.fillMaxSize()
     )

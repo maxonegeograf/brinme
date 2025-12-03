@@ -27,6 +27,12 @@ class RequestViewModel(
     private val _requestState = MutableStateFlow(RequestState())
     val requestState: StateFlow<RequestState> = _requestState.asStateFlow()
 
+    fun refreshCurrentRequest() {
+        _requestState.value.request?.let {
+            loadMatchingRideRequest(it.requestId)
+        }
+    }
+
     fun loadMatchingRideRequest(id: String) {
         coroutineScope.launch {
             _requestState.update { it.copy(isLoading = true, error = null) }
@@ -74,14 +80,12 @@ class RequestViewModel(
 
     fun postRequest(
         ride: Ride,
-        passengers: Int,
-        maxPassengers: Int,
         packages: Int,
         maxPackages: Int,
         origin: Location = ride.points.first(),
         destination: Location = ride.points.last(),
     ) {
-        if (!verifyPosting(passengers, maxPassengers, packages, maxPackages)) return
+        if (!verifyPosting(packages, maxPackages)) return
 
         coroutineScope.launch {
             _requestState.update { it.copy(isLoading = true, error = null) }
@@ -89,7 +93,6 @@ class RequestViewModel(
             val request = Request(
                 userId = userId,
                 rideId = ride.rideId,
-                passengers = passengers,
                 packages = packages,
                 points = listOf(origin, destination)
             )
@@ -133,18 +136,16 @@ class RequestViewModel(
     }
 
     private fun verifyPosting(
-        passengers: Int,
-        maxPassengers: Int,
         packages: Int,
         maxPackages: Int
     ) : Boolean {
-        if (passengers > maxPassengers || packages > maxPackages) {
-            _requestState.update { it.copy(error = ToastMessage.PASSENGER_PACKAGE_LIMIT) }
+        if (packages > maxPackages) {
+            _requestState.update { it.copy(error = ToastMessage.PACKAGE_LIMIT) }
             return false
         }
 
-        if (passengers == 0 && packages == 0) {
-            _requestState.update { it.copy(error = ToastMessage.NO_PASSENGERS_PACKAGES) }
+        if (packages == 0) {
+            _requestState.update { it.copy(error = ToastMessage.NO_PACKAGES) }
             return false
         }
 
@@ -182,7 +183,6 @@ class RequestViewModel(
                 rideId = request.rideId,
                 from = request.points.first(),
                 to = request.points.last(),
-                passengers = List(request.passengers) { request.userId },
                 packages = List(request.packages) { request.userId }
             ).fold(
                 onSuccess = { cancelRequest(request) },
@@ -194,14 +194,12 @@ class RequestViewModel(
     fun acceptRequest(request: Request) {
         coroutineScope.launch {
             _requestState.update { it.copy(isLoading = true, error = null) }
-            val passengers: List<String> = List(request.passengers) { request.userId }
             val packages: List<String> = List(request.packages) { request.userId }
 
             rideModel.addToRideSegment(
                 id = request.rideId,
                 from = request.points.first(),
                 to = request.points.last(),
-                passengers = passengers,
                 packages = packages
             ).fold(
                 onSuccess = {

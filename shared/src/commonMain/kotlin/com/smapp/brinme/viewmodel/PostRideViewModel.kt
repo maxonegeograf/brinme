@@ -48,11 +48,8 @@ class PostRideViewModel(
             }
             val rideSegments = segments.map {
                 RideSegment(
-                    passengers = emptyList(),
                     packages = emptyList(),
-                    maxPassengers = it.passengers,
                     maxPackages = it.packages,
-                    passengerPrice = it.passengerPrice,
                     packagePrice = it.packagePrice,
                     currency = it.currency
                 )
@@ -124,19 +121,16 @@ class PostRideViewModel(
             return false
         }
 
-        if (segments.any { it.passengers == 0 && it.packages == 0 }) {
+        if (segments.any { it.packages == 0 }) {
             _postRideState.value = PostRideState.Error(ToastMessage.SELECT_AT_LEAST_ONE)
             return false
         }
 
-        if (segments.any { it.passengers > 3 || it.packages > 9}) {
-            _postRideState.value = PostRideState.Error(ToastMessage.PASSENGER_PACKAGE_LIMIT)
+        if (segments.any { it.packages > 9}) {
+            _postRideState.value = PostRideState.Error(ToastMessage.PACKAGE_LIMIT)
         }
 
-        if (segments.any {
-            it.passengers > 0 && it.passengerPrice == 0 ||
-            it.packages > 0 && it.packagePrice == 0
-        }) {
+        if (segments.any { it.packages > 0 && it.packagePrice == 0 }) {
             _postRideState.value = PostRideState.Error(ToastMessage.INVALID_PRICE)
             return false
         }

@@ -2,25 +2,18 @@ package com.smapp.brinme.utils
 
 import com.smapp.brinme.data.RideSegment
 
-fun calculateSpaces(segments: List<RideSegment>): Pair<Int, Int> {
-    val freeSeats = segments.minOf { it.maxPassengers - it.passengers.size }.coerceAtLeast(0)
+fun calculateSpaces(segments: List<RideSegment>): Int {
     val freePackages = segments.minOf { it.maxPackages - it.packages.size }.coerceAtLeast(0)
-    return freeSeats to freePackages
+    return freePackages
 }
 
-fun calculatePrices(segments: List<RideSegment>): Pair<String, String> {
-    val passengerPricesByCurrency = segments
-        .groupBy { it.currency }
-        .mapValues { (_, segs) -> segs.sumOf { it.passengerPrice } }
+fun calculatePrices(segments: List<RideSegment>): String {
     val packagePricesByCurrency = segments
         .groupBy { it.currency }
         .mapValues { (_, segs) -> segs.sumOf { it.packagePrice } }
 
-    val passengerPrice = passengerPricesByCurrency.entries.joinToString(" + ") { (currency, sum) ->
-        "$sum $currency"
-    }
     val packagePrice = packagePricesByCurrency.entries.joinToString(" + ") { (currency, sum) ->
         "$sum $currency"
     }
-    return passengerPrice to packagePrice
+    return packagePrice
 }

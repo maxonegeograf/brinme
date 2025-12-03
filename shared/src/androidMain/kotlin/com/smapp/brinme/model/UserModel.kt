@@ -62,6 +62,19 @@ actual class UserModel(
         }
     }
 
+    actual suspend fun getReviewsByIds(reviewIds: List<String>): Result<List<Review>> {
+        return runCatching {
+            if (reviewIds.isEmpty()) {
+                return@runCatching emptyList<Review>()
+            }
+
+            val snapshot = reviewCollection.whereIn("__name__", reviewIds).get().await()
+            snapshot.documents
+                .map { it.toObject(Review::class.java) }
+                .filterNotNull()
+        }
+    }
+
     actual suspend fun uploadProfileImage(data: ByteArray): Result<String> {
         return runCatching {
             val compressedData = imageUploader.compressImage(data, 800, 70)

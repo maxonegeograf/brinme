@@ -25,6 +25,14 @@ class RideViewModel(
     private val _rideState = MutableStateFlow(RideState())
     val rideState: StateFlow<RideState> = _rideState.asStateFlow()
 
+    fun refreshCurrentRide() {
+        _rideState.value.ride?.let { currentRide ->
+            val start = currentRide.points.first()
+            val destination = currentRide.points.last()
+            loadRideById(currentRide.rideId, start, destination)
+        }
+    }
+
     fun loadRideById(id: String, start: Location, destination: Location) {
         coroutineScope.launch {
             _rideState.update { it.copy(isLoading = true, error = null) }
@@ -164,7 +172,7 @@ class RideViewModel(
     }
 
     fun setRated() {
-        _rideState.update { it.copy(actionState = RideActionState.Rated(ToastMessage.PASSENGERS_RATED)) }
+        _rideState.update { it.copy(actionState = RideActionState.Rated(ToastMessage.SENDERS_RATED)) }
     }
 
     fun clearError() {

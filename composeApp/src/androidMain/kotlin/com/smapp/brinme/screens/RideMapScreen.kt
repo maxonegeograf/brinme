@@ -22,6 +22,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,8 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.navigation.NavController
 import com.smapp.brinme.Routes
 import com.smapp.brinme.components.BlueFilledButton
@@ -48,7 +53,6 @@ import com.smapp.brinme.components.LinkListButton
 import com.smapp.brinme.components.MapImage
 import com.smapp.brinme.components.NumberInputTextField
 import com.smapp.brinme.components.PackageIcon
-import com.smapp.brinme.components.PassengerIcon
 import com.smapp.brinme.components.ProfileDialog
 import com.smapp.brinme.components.RateButton
 import com.smapp.brinme.components.SpacePriceCard
@@ -84,6 +88,21 @@ fun RideMapScreen(
     val requestState by requestViewModel.requestState.collectAsState()
     val ride = rideState.ride
     val driver = rideState.driver
+    val lifecycleOwner: LifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                rideViewModel.refreshCurrentRide()
+                requestViewModel.refreshCurrentRequest()
+            }
+        }
+
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+        }
+    }
 
     LaunchedEffect(ride) {
         if (ride != null) {
@@ -159,7 +178,13 @@ fun RideMapScreen(
             chatViewModel.initChat(driver)
             navController.navigate(Routes.CHAT)
         }
-        if (showProfileDialog) { ProfileDialog(driver, onChatClick) { showProfileDialog = false } }
+        val onReviewsClick = {
+            navController.navigate(Routes.REVIEWS.replace("{userId}", chatViewModel.getUserId()))
+        }
+
+        if (showProfileDialog) {
+            ProfileDialog(driver, onChatClick, onReviewsClick) { showProfileDialog = false }
+        }
 
         Scaffold(
             snackbarHost = {
@@ -236,11 +261,11 @@ fun RideActionCard(
             ) {
                 when (ride.status) {
                     RideStatus.RATED.name -> {
-                        StatusRow(stringResource(Res.string.passengers_rated))
+                        StatusRow(stringResource(Res.string.senders_rated))
                     }
                     RideStatus.ENDED.name -> {
                         RateButton(
-                            text = stringResource(Res.string.rate_passengers),
+                            text = stringResource(Res.string.rate_senders),
                             onClick = { navController.navigate(Routes.RATE) }
                         )
                     }
@@ -275,7 +300,6 @@ fun RequestActionCard(
     requestViewModel: RequestViewModel,
     ride: Ride
 ) {
-    var passengers by remember { mutableIntStateOf(0) }
     var packages by remember { mutableIntStateOf(0) }
 
     val requestState by requestViewModel.requestState.collectAsState()
@@ -333,20 +357,18 @@ fun RequestActionCard(
                 } else when (ride.status) {
                     RideStatus.IDLE.name -> {
                         CreateRequestRow(
-                            passengers = passengers,
-                            onPassengersInput = { passengers = it },
                             packages = packages,
                             onPackagesInput = { packages = it }
                         )
 
                         Spacer(modifier = Modifier.height(8.dp))
 
-                        val (freePassengers, freePackages) = calculateSpaces(ride.rideSegments)
+                        val freePackages = calculateSpaces(ride.rideSegments)
                         BlueFilledButton(
                             text = requestButtonText,
                             onClick = {
                                 requestViewModel.postRequest(
-                                    ride, passengers, freePassengers, packages, freePackages
+                                    ride, packages, freePackages
                                 )
                             }
                         )
@@ -363,8 +385,6 @@ fun RequestActionCard(
 
 @Composable
 fun CreateRequestRow(
-    passengers: Int = 0,
-    onPassengersInput: (Int) -> Unit,
     packages: Int = 0,
     onPackagesInput: (Int) -> Unit
 ) {
@@ -373,18 +393,6 @@ fun CreateRequestRow(
         horizontalArrangement = Arrangement.spacedBy(0.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-            modifier = Modifier.weight(1f)
-        ) {
-            NumberInputTextField(passengers, onPassengersInput, 44.dp)
-
-            XText()
-
-            PassengerIcon()
-        }
-
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,

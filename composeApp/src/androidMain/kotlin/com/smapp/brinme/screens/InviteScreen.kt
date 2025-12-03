@@ -34,7 +34,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.smapp.brinme.components.BlueFilledButton
-import com.smapp.brinme.components.HikePassPackageSelection
+import com.smapp.brinme.components.DeliveryParcelSelection
 import com.smapp.brinme.components.PlaceholderText
 import com.smapp.brinme.components.QRImage
 import com.smapp.brinme.components.textFieldLightColors
@@ -135,7 +135,7 @@ fun InviteScreen(inviteViewModel: InviteViewModel) {
 
                     HorizontalDivider()
 
-                    HikePassPackageSelection({ selectedIndex = it })
+                    DeliveryParcelSelection({ selectedIndex = it })
                 }
             }
 

@@ -13,6 +13,7 @@ expect class UserModel {
 
     suspend fun getUserById(userId: String): Result<User>
     suspend fun getUsersByIds(userIds: List<String>): Result<List<User>>
+    suspend fun getReviewsByIds(reviewIds: List<String>): Result<List<Review>>
 
     suspend fun uploadProfileImage(data: ByteArray): Result<String>
     suspend fun uploadDocumentImage(data: ByteArray, documentName: String): Result<String>
